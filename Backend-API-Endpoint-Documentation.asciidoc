@@ -1,0 +1,103 @@
+# Backend API Endpoint Documentation
+
+## Introduction
+
+The API endpoints uses JSON for data interchange. In total, there are 1 production endpoint, 1 benchmarking endpoint, and 7 debugging endpoints.
+
+[cols="1"]
+|===
+| *Production Endpoint*
+| POST /api/queryPuzzle
+|===
+
+[cols="1"]
+|===
+| *Debugging Endpoint*
+| POST /api/
+|===
+
+[cols="1"]
+|===
+| *Debugging Endpoint*
+| GET /api/debug/hello
+| GET /api/debug/db
+| POST /api/debug/sql
+| POST /api/debug/sentenceTransformer
+| POST /api/debug/promptTemplate
+| POST /api/debug/llm
+| POST /api/debug/text2sql
+|===
+
+'''
+
+# Production Endpoints
+
+.*POST /api/queryPuzzle*
+* Method: Post
+* Description: Get Chess Puzzles using Text2SQL
+* Request Data:
+** query(string, required): The natural language text query to fetch chess puzzles.
+** model(string):  The model to be used for the conversion. Acceptable values are "Deepseek" or "Mistral". This field is case-insensitive.
+* Example Request:
+[source,json]
+{
+  "query": "I want chess puzzles about the Dutch Defense",
+  "model": "Deepseek",
+}
+* Response Parameters:
+** Success Response:
+*** status(string): The status of the request: "success"
+*** data(list): A list of puzzle objects retrieved from the database. Each puzzle object contains details about the puzzle.
+*** metadata(object): Additional information about the query and model used.
+**** query(string): The original natural language query.
+**** model(string): The model used for the conversion.
+**** maskedQuery(string): A masked version of the query.
+**** sql(string): The generated SQL query executed on the database.
+** Failure Response:
+*** status(string): The status of the request: "failure"
+*** message(string): The error message.
+* Example Response:
+** Success Response:
+[source,json]
+{
+"status": "success",
+"data": [
+"id": "TODO"
+],
+"metadata": {
+    "query": "English Defense",
+    "model": "deepseek",
+    "maskedQuery": "<opening_tag>",
+    "sql": "SELECT * FROM t_puzzle WHERE opening_tags LIKE '%English_Defense%'"
+  }
+}
+** Failure Response:
+[source, json]
+{
+"status": "failure",
+"message": "Timeout in LLM API"
+}
+* Error Handling
+** 400 Bad Request: If the JSON request body is ill-formatted or missing required fields, you will receive a 400 Bad Request response with extra field indicating corresponding fields that contains error.
+** 200 OK with "status": "failure": If the server encounters an error while processing the request, the response will still be 200 OK, but the status field will be set to "failure". The message field will provide an explanation of what went wrong.
+* Example cURL Request
+----
+curl -X POST https://api.example.com/api/queryPuzzle \
+     -H "Content-Type: application/json" \
+     -d '{
+           "query": "Get puzzles with difficulty level hard",
+           "model": "Mistral"
+         }'
+
+----
+
+'''
+
+# Benchmarking Endpoints
+
+'''
+
+# Debugging Endpoints
+
+
+
