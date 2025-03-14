@@ -79,15 +79,13 @@ The API endpoints uses JSON for data interchange. In total, there are 1 producti
 ** 400 Bad Request: If the JSON request body is ill-formatted or missing required fields, you will receive a 400 Bad Request response with extra field indicating corresponding fields that contains error.
 ** 200 OK with "status": "failure": If the server encounters an error while processing the request, the response will still be 200 OK, but the status field will be set to "failure". The message field will provide an explanation of what went wrong.
 * Example cURL Request
-----
+[source, bash]
 curl -X POST https://api.example.com/api/queryPuzzle \
      -H "Content-Type: application/json" \
      -d '{
            "query": "Get puzzles with difficulty level hard",
            "model": "Mistral"
          }'
-
-----
 
 '''
 
