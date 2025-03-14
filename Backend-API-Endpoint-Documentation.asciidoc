@@ -1,6 +1,4 @@
-# Backend API Endpoint Documentation
-
-## Introduction
+# Introduction
 
 The API endpoints uses JSON for data interchange. In total, there are 1 production endpoint, 1 benchmarking endpoint, and 7 debugging endpoints.
 
