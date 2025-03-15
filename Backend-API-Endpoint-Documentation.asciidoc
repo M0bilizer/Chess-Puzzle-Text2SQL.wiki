@@ -11,7 +11,7 @@ The API endpoints uses JSON for data interchange. In total, there are 1 producti
 [cols="1"]
 |===
 | *Debugging Endpoint*
-| POST /api/
+| GET /api/benchmark
 |===
 
 [cols="1"]
@@ -45,7 +45,18 @@ The API endpoints uses JSON for data interchange. In total, there are 1 producti
 * Response Parameters:
 ** Success Response:
 *** status(string): The status of the request: "success"
-*** data(list): A list of puzzle objects retrieved from the database. Each puzzle object contains details about the puzzle.
+*** data(list): A list of benchmark results.
+**** id(string): A unique identifier for the puzzle. This ID is used to reference the puzzle in the database.
+**** puzzleId(string): An identifier for the puzzle used within Lichess' website.
+**** fen(string): The https://en.wikipedia.org/wiki/Forsyth%E2%80%93Edwards_Notation[FEN (Forsyth-Edwards Notation)] string representing the initial position of the puzzle on the chessboard.
+**** moves(string): A sequence of moves that represent the solution to the puzzle, in UCI notation.
+**** rating(int): The difficulty rating of the puzzle, based on the Elo rating system, indicating how challenging the puzzle is.
+**** ratingDeviation(int): The standard deviation of the puzzle's rating, indicating the variability in the rating
+**** popularity(int): A measure of how popular the puzzle is among users, often based on the number of times it has been viewed or attempted
+**** nbPlays(int): The total number of times the puzzle has been played or attempted by users on Lichess.
+**** themes(string): A comma-separated list of themes or tags associated with the puzzle, such as "mate in 2", "endgame", or "tactics".
+**** gameUrl(string): A URL linking to the Lichess page where the puzzle originated or can be further explored.
+**** openingTags(string): A comma-separated list of opening tags associated with the puzzle, indicating the opening variations relevant to the puzzle, such as "Sicilian Defense" or "Italian Game".
 *** metadata(object): Additional information about the query and model used.
 **** query(string): The original natural language query.
 **** model(string): The model used for the conversion.
@@ -60,7 +71,45 @@ The API endpoints uses JSON for data interchange. In total, there are 1 producti
 {
 "status": "success",
 "data": [
-"id": "TODO"
+    {
+      "id": 564,
+      "puzzleId": "00VXe",
+      "fen": "rn1q1knr/pbpp4/1p2ppQ1/6N1/1bPP3p/2N3B1/PP2PPPP/R3KB1R b KQ - 0 10",
+      "moves": "f6g5 g3e5 h8h7 g6h7",
+      "rating": 1519,
+      "ratingDeviation": 78,
+      "popularity": 86,
+      "nbPlays": 74,
+      "themes": "advantage middlegame short",
+      "gameUrl": "https://lichess.org/3VBJUDYD/black#20",
+      "openingTags": "English_Defense English_Defense_Other_variations"
+    },
+    {
+      "id": 712,
+      "puzzleId": "00d1o",
+      "fen": "r2qk1nr/pbpp1pbp/1p2p1p1/3Pn3/2P1P3/3B1N2/PP3PPP/RNBQ1RK1 w kq - 0 8",
+      "moves": "c1g5 e5f3 d1f3 d8g5",
+      "rating": 1143,
+      "ratingDeviation": 83,
+      "popularity": 91,
+      "nbPlays": 738,
+      "themes": "crushing kingsideAttack opening short",
+      "gameUrl": "https://lichess.org/Twrqm0Jp#15",
+      "openingTags": "English_Defense English_Defense_Other_variations"
+    },
+    {
+      "id": 882,
+      "puzzleId": "00moS",
+      "fen": "r4rk1/p1p2p1p/1p2p1p1/2n1q3/8/P1B1PQP1/1P3P1P/2R2RK1 b - - 3 18",
+      "moves": "e5e4 f3f6 e6e5 c3e5 e4e5 f6e5",
+      "rating": 1330,
+      "ratingDeviation": 75,
+      "popularity": 90,
+      "nbPlays": 1437,
+      "themes": "crushing long middlegame",
+      "gameUrl": "https://lichess.org/9Ts2Ey6N/black#36",
+      "openingTags": "English_Defense English_Defense_Other_variations"
+    }
 ],
 "metadata": {
     "query": "English Defense",
@@ -91,9 +140,220 @@ curl -X POST https://api.example.com/api/queryPuzzle \
 
 # Benchmarking Endpoints
 
+.*GET /api/benchmark*
+* Method: GET
+* Description: Performs benchmarking operations and returns the results in JSON format. The response includes SQL queries and their statuses for different ablation model: full, partial, and baseline. The result status is left blank, so that it can be filled manually.
+* Request Data:
+** _None_
+* Response Parameters:
+** status(string): The status of the request: "success"
+**data (list): A list of benchmarking result objects. Each object contains details about the benchmarking scenarios.
+*** text (string): A description of the benchmarking scenario.
+*** full (object): Details about the full benchmarking ablation model.
+**** sql (string): The SQL query used for the full ablation model.
+**** status (string): The status of the full ablation model execution.
+*** partial (object): Details about the partial benchmarking ablation model.
+**** sql (string): The SQL query used for the partial ablation model.
+**** status (string): The status of the partial scenario ablation model.
+*** baseline (object): Details about the baseline benchmarking ablation model.
+**** sql (string): The SQL query used for the baseline ablation model.
+**** status (string): The status of the baseline scenario ablation model.
+* Example Response:
+** Success Response:
+[source,json]
+{
+"status": "success",
+  "data": [
+    {
+      "text": "Italian Game Endplay",
+      "full": {
+        "sql": "SELECT * FROM t_puzzle WHERE themes LIKE '%endgame%' AND opening_tags LIKE '%Italian_Game%'",
+        "status": ""
+      },
+      "partial": {
+        "sql": "SELECT * FROM t_puzzle WHERE opening_tags LIKE '%Italian_Game%' AND themes LIKE '%endgame%'",
+        "status": ""
+      },
+      "baseline": {
+        "sql": "SELECT * FROM t_puzzle WHERE opening_tags LIKE '%Italian_Game%' AND themes LIKE '%endgame%'",
+        "status": ""
+      }
+    },
+    {
+      "text": "Sicilian Defense Tactic",
+      "full": {
+        "sql": "SELECT * FROM t_puzzle WHERE themes LIKE '%tactic%' AND opening_tags LIKE '%Sicilian_Defense%'",
+        "status": ""
+      },
+      "partial": {
+        "sql": "SELECT * FROM t_puzzle WHERE opening_tags LIKE '%Sicilian_Defense%' AND (themes LIKE '%fork%' OR themes LIKE '%pin%' OR themes LIKE '%skewer%' OR themes LIKE '%discoveredAttack%' OR themes LIKE '%deflection%' OR themes LIKE '%interference%' OR themes LIKE '%sacrifice%')",
+        "status": ""
+      },
+      "baseline": {
+        "sql": "SELECT * FROM t_puzzle WHERE opening_tags LIKE '%Sicilian_Defense%' AND themes LIKE '%tactic%'",
+        "status": ""
+      }
+    },
+    {
+      "text": "King's Indian Defense Strategy",
+      "full": {
+        "sql": "SELECT * FROM t_puzzle WHERE opening_tags LIKE '%Kings_Indian_Defense%'",
+        "status": ""
+      },
+      "partial": {
+        "sql": "SELECT * FROM t_puzzle WHERE opening_tags LIKE '%Kings_Indian_Defense%'",
+        "status": ""
+      },
+      "baseline": {
+        "sql": "SELECT * FROM t_puzzle WHERE opening_tags LIKE '%Kings_Indian_Defense%'",
+        "status": ""
+      }
+    }
+  ]
+}
+* Error Handling
+** 400 Bad Request: If the JSON request body is ill-formatted or missing required fields, you will receive a 400 Bad Request response with extra field indicating corresponding fields that contains error.
+* Example cURL Request
+[source, bash]
+curl -X POST https://api.example.com/api/benchmark \
+     -H "Content-Type: application/json" \
+     -d '{
+           "benchmarkType": "puzzle",
+           "criteria": {
+             "themes": ["endgame", "tactic"],
+             "openings": ["Italian_Game", "Sicilian_Defense"]
+           }
+         }'
+
+'''
+
 '''
 
 # Debugging Endpoints
+
+.*GET /api/debug/hello*
+* Method: GET
+* Description: Return a "Hello from Spring Boot" string. Can be used as healthcheck.
+* Request Data:
+** _None_
+* Response:
+[source,json]
+"Hello from Spring Boot!"
+* Example cURL Request
+[source, bash]
+curl -X POST https://api.example.com/api/debug/hello \
+     -H "Content-Type: application/json" \
+     -d '{
+           "query": "Get puzzles with difficulty level hard",
+           "model": "Mistral"
+         }'
+
+.*POST /api/queryPuzzle*
+* Method: Post
+* Description: Get Chess Puzzles using Text2SQL
+* Request Data:
+** query(string, required): The natural language text query to fetch chess puzzles.
+** model(string):  The model to be used for the conversion. Acceptable values are "Deepseek" or "Mistral". This field is case-insensitive.
+* Example Request:
+[source,json]
+{
+  "query": "I want chess puzzles about the Dutch Defense",
+  "model": "Deepseek",
+}
+* Response Parameters:
+** Success Response:
+*** status(string): The status of the request: "success"
+*** data(list): A list of benchmark results.
+**** id(string): A unique identifier for the puzzle. This ID is used to reference the puzzle in the database.
+**** puzzleId(string): An identifier for the puzzle used within Lichess' website.
+**** fen(string): The https://en.wikipedia.org/wiki/Forsyth%E2%80%93Edwards_Notation[FEN (Forsyth-Edwards Notation)] string representing the initial position of the puzzle on the chessboard.
+**** moves(string): A sequence of moves that represent the solution to the puzzle, in UCI notation.
+**** rating(int): The difficulty rating of the puzzle, based on the Elo rating system, indicating how challenging the puzzle is.
+**** ratingDeviation(int): The standard deviation of the puzzle's rating, indicating the variability in the rating
+**** popularity(int): A measure of how popular the puzzle is among users, often based on the number of times it has been viewed or attempted
+**** nbPlays(int): The total number of times the puzzle has been played or attempted by users on Lichess.
+**** themes(string): A comma-separated list of themes or tags associated with the puzzle, such as "mate in 2", "endgame", or "tactics".
+**** gameUrl(string): A URL linking to the Lichess page where the puzzle originated or can be further explored.
+**** openingTags(string): A comma-separated list of opening tags associated with the puzzle, indicating the opening variations relevant to the puzzle, such as "Sicilian Defense" or "Italian Game".
+*** metadata(object): Additional information about the query and model used.
+**** query(string): The original natural language query.
+**** model(string): The model used for the conversion.
+**** maskedQuery(string): A masked version of the query.
+**** sql(string): The generated SQL query executed on the database.
+** Failure Response:
+*** status(string): The status of the request: "failure"
+*** message(string): The error message.
+* Example Response:
+** Success Response:
+[source,json]
+{
+"status": "success",
+"data": [
+    {
+      "id": 564,
+      "puzzleId": "00VXe",
+      "fen": "rn1q1knr/pbpp4/1p2ppQ1/6N1/1bPP3p/2N3B1/PP2PPPP/R3KB1R b KQ - 0 10",
+      "moves": "f6g5 g3e5 h8h7 g6h7",
+      "rating": 1519,
+      "ratingDeviation": 78,
+      "popularity": 86,
+      "nbPlays": 74,
+      "themes": "advantage middlegame short",
+      "gameUrl": "https://lichess.org/3VBJUDYD/black#20",
+      "openingTags": "English_Defense English_Defense_Other_variations"
+    },
+    {
+      "id": 712,
+      "puzzleId": "00d1o",
+      "fen": "r2qk1nr/pbpp1pbp/1p2p1p1/3Pn3/2P1P3/3B1N2/PP3PPP/RNBQ1RK1 w kq - 0 8",
+      "moves": "c1g5 e5f3 d1f3 d8g5",
+      "rating": 1143,
+      "ratingDeviation": 83,
+      "popularity": 91,
+      "nbPlays": 738,
+      "themes": "crushing kingsideAttack opening short",
+      "gameUrl": "https://lichess.org/Twrqm0Jp#15",
+      "openingTags": "English_Defense English_Defense_Other_variations"
+    },
+    {
+      "id": 882,
+      "puzzleId": "00moS",
+      "fen": "r4rk1/p1p2p1p/1p2p1p1/2n1q3/8/P1B1PQP1/1P3P1P/2R2RK1 b - - 3 18",
+      "moves": "e5e4 f3f6 e6e5 c3e5 e4e5 f6e5",
+      "rating": 1330,
+      "ratingDeviation": 75,
+      "popularity": 90,
+      "nbPlays": 1437,
+      "themes": "crushing long middlegame",
+      "gameUrl": "https://lichess.org/9Ts2Ey6N/black#36",
+      "openingTags": "English_Defense English_Defense_Other_variations"
+    }
+],
+"metadata": {
+    "query": "English Defense",
+    "model": "deepseek",
+    "maskedQuery": "<opening_tag>",
+    "sql": "SELECT * FROM t_puzzle WHERE opening_tags LIKE '%English_Defense%'"
+  }
+}
+** Failure Response:
+[source, json]
+{
+"status": "failure",
+"message": "Timeout in LLM API"
+}
+* Error Handling
+** 400 Bad Request: If the JSON request body is ill-formatted or missing required fields, you will receive a 400 Bad Request response with extra field indicating corresponding fields that contains error.
+** 200 OK with "status": "failure": If the server encounters an error while processing the request, the response will still be 200 OK, but the status field will be set to "failure". The message field will provide an explanation of what went wrong.
+* Example cURL Request
+[source, bash]
+curl -X POST https://api.example.com/api/queryPuzzle \
+     -H "Content-Type: application/json" \
+     -d '{
+           "query": "Get puzzles with difficulty level hard",
+           "model": "Mistral"
+         }'
+
 
 
 
