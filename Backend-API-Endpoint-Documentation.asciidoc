@@ -420,7 +420,7 @@ curl -X POST https://api.example.com/api/debug/sql \
 
 .*POST /api/debug/sentenceTransformer*
 * Method: Post
-* Description: Get three demonstrations that is similar to the query. 
+* Description: Get three demonstrations that is similar to the query. Can be used to test connection with the sentence transformer microservice.
 * Request Data:
 ** query(string, required): The natural language text query.
 * Example Request:
@@ -475,6 +475,156 @@ curl -X POST https://api.example.com/api/debug/sentenceTransformer \
      -d '{
            "query": "Get puzzles with difficulty level hard",
          }'
+
+.*POST /api/debug/promptTemplate*
+* Method: Post
+* Description: Generate the prompt template for a given query and model variant.
+* Request Data:
+** query(string, required): The natural language text query.
+** variant(string): The model variant to be used. Acceptable value are "Full", "Partial", and "Baseline". This field is case-insensitive.
+* Example Request:
+[source,json]
+{
+  "query": "Italian midgame",
+  "variant": "Partial"
+}
+* Response Parameters:
+** Success Response:
+*** status(string): The status of the request: "success"
+*** data(string): Prompt template generated. 
+** Failure Response:
+*** status(string): The status of the request: "failure"
+*** message(string): The error message.
+* Example Response:
+** Success Response:
+[source,json]
+{
+"status": "success",
+"data": "# You are a text-to-SQL model. Based on the following MySQL database schema,\r\n# convert the given natural language question into a SQL query. \r\n# Ensure the SQL query is returned in a single line without any unnecessary characters like \"\\n\".\r\n# Please generate a concise SQL query that fits within a single line and avoids unnecessary complexity\r\n# Limit the number of conditions in the WHERE clause to a maximum of 7.\r\n#\r\n# t_puzzle (puzzle_id VARCHAR(255), rating INT, popularity INT, themes VARCHAR(255), opening_tags VARCHAR(255))\r\n# Note that the `rating` column represents puzzle difficulty, where hard rating is > 1900 and easy rating is < 800.\r\n# The `themes` and `opening_tags` columns contain space-separated values.\r\n# Here is the list of valid themes: advancedPawn, advantage, anastasiaMate, arabianMate, attackingF2F7, attraction, backRankMate, bishopEndgame, bodenMate, capturingDefender, castling, clearance, crushing, defensiveMove, deflection, discoveredAttack, doubleBishopMate, doubleCheck, dovetailMate, enPassant, endgame, equality, exposedKing, fork, hangingPiece, hookMate, interference, intermezzo, kingsideAttack, knightEndgame, long, master, masterVsMaster, mate, mateIn1, mateIn2, mateIn3, mateIn4, mateIn5, middlegame, oneMove, opening, pawnEndgame, pin, promotion, queenEndgame, queenRookEndgame, queensideAttack, quietMove, rookEndgame, sacrifice, short, skewer, smotheredMate, superGM, trappedPiece, veryLong, xRayAttack, zugzwang\r\n# When generating SQL queries, ONLY use themes from this list. Do not use any other themes.\r\n#\r\n# Here are five example records:\r\n# 007XE, 645, 79, backRankMate fork mate mateIn2 middlegame short, Kings_Pawn_Game Kings_Pawn_Game_Leonardis_Variation\r\n# 07Q5s, 2126, 48, advancedPawn advantage intermezzo middlegame short, Kings_Indian_Defense Kings_Indian_Defense_Normal_Variation\r\n# 0kNf5, 2062, 70, advancedPawn discoveredAttack kingsideAttack mate mateIn4 middlegame pin promotion sacrifice veryLong, \"\"\r\n#\r\n# Below are some demonstrations to guide you\r\n# \r\n# natural question: Ruy Lopez opening\r\n# sql: SELECT * FROM t_puzzle WHERE themes LIKE '%middlegame%' AND opening_tags LIKE '%Ruy_Lopez%'\r\n#\r\n# natural question: I want to defeat my opponent who always plays the French.\r\n# sql: SELECT * FROM t_puzzle WHERE opening_tags LIKE '%French_Defense%'\r\n#\r\n# natural question: I love quiet positions.\r\n# sql: SELECT * FROM t_puzzle WHERE themes LIKE '%quietMove%'\r\nnatural question: test\r\nsql: \r\n    "
+}
+** Failure Response:
+[source, json]
+{
+"status": "failure",
+"message": "Network error with Sentence Transformer Microservice"
+}
+* Error Handling
+** 400 Bad Request: If the JSON request body is ill-formatted or missing required fields, you will receive a 400 Bad Request response with extra field indicating corresponding fields that contains error.
+** 200 OK with "status": "failure": If the server encounters an error while processing the request, the response will still be 200 OK, but the status field will be set to "failure". The message field will provide an explanation of what went wrong.
+* Example cURL Request
+[source, bash]
+curl -X POST https://api.example.com/api/debug/promptTemplate \
+     -H "Content-Type: application/json" \
+     -d '{
+           "query": "I need easy puzzles",
+           "variant": "baseline"
+         }'
+
+.*POST /api/debug/llm*
+* Method: Post
+* Description: Submit a query to the llm. Can be used to test llm api connection.
+* Request Data:
+** query(string, required): The natural language text query.
+** model(string):  The model to be used for the conversion. Acceptable values are "Deepseek" or "Mistral". This field is case-insensitive.
+* Example Request:
+[source,json]
+{
+  "query": "What is your name",
+  "variant": "Mistral"
+}
+* Response Parameters:
+** Success Response:
+*** status(string): The status of the request: "success"
+*** data(string): The response of the llm.
+** Failure Response:
+*** status(string): The status of the request: "failure"
+*** message(string): The error message.
+* Example Response:
+** Success Response:
+[source,json]
+{
+"status": "success",
+"data": "I don't have a name. I'm a text-based AI model and I don't have personal experiences, feelings, or a name. I'm here to provide information and answer questions to the best of my ability. If you'd like to give me a name to use during our conversation, that's fine, but I won't have a personal sense of identity or name otherwise."
+}
+** Failure Response:
+[source, json]
+{
+"status": "failure",
+"message": "Timeout with LLM API"
+}
+* Error Handling
+** 400 Bad Request: If the JSON request body is ill-formatted or missing required fields, you will receive a 400 Bad Request response with extra field indicating corresponding fields that contains error.
+** 200 OK with "status": "failure": If the server encounters an error while processing the request, the response will still be 200 OK, but the status field will be set to "failure". The message field will provide an explanation of what went wrong.
+* Example cURL Request
+[source, bash]
+curl -X POST https://api.example.com/api/debug/llm \
+     -H "Content-Type: application/json" \
+     -d '{
+           "query": "Which city have the most population?",
+           "model": "Deepseek"
+         }'
+
+.*POST /api/debug/text2sql*
+* Method: Post
+* Description: Convert a text to a sql statement. Can be used to test if all parts of the application is connected well.
+* Request Data:
+** query(string, required): The natural language text query.
+** model(string):  The model to be used for the conversion. Acceptable values are "Deepseek" or "Mistral". This field is case-insensitive.
+** modelVariant(string): The model variant to be used. Acceptable value are "Full", "Partial", and "Baseline". This field is case-insensitive.
+* Example Request:
+[source,json]
+{
+  "query": "hard",
+  "variant": "mistral",
+  "modelVariant": "baseline
+}
+* Response Parameters:
+** Success Response:
+*** status(string): The status of the request: "success"
+*** data(string): The sql statement generated.
+*** metadata(object): Additional information about the query and model used.
+**** query(string): The original natural language query.
+**** model(string): The model used for the conversion.
+**** maskedQuery(string): A masked version of the query.
+**** sql(string): The generated SQL query executed on the database.
+** Failure Response:
+*** status(string): The status of the request: "failure"
+*** message(string): The error message.
+* Example Response:
+** Success Response:
+[source,json]
+{
+"status": "success",
+"data": "SELECT * FROM t_puzzle WHERE rating > 1900",
+"metadata": {
+    "query": "hard",
+    "model": "mistral",
+    "maskedQuery": "hard",
+    "sql": "SELECT * FROM t_puzzle WHERE rating > 1900" 
+  }
+}
+** Failure Response:
+[source, json]
+{
+"status": "failure",
+"message": "Timeout with LLM API"
+}
+* Error Handling
+** 400 Bad Request: If the JSON request body is ill-formatted or missing required fields, you will receive a 400 Bad Request response with extra field indicating corresponding fields that contains error.
+** 200 OK with "status": "failure": If the server encounters an error while processing the request, the response will still be 200 OK, but the status field will be set to "failure". The message field will provide an explanation of what went wrong.
+* Example cURL Request
+[source, bash]
+curl -X POST https://api.example.com/api/debug/text2sql \
+     -H "Content-Type: application/json" \
+     -d '{
+           "query": "Fun and easy puzzles",
+           "model": "Deepseek",
+           "modelVariant": "Partial"
+         }'
+
+
+
+
 
 
 
