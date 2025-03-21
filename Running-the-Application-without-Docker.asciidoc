@@ -62,10 +62,12 @@ bun run preview
 +
 [source, bash]
 ./gradlew run
+
 - If you want to preview the application in production mode, do
 +
 [source, bash]
 ./gradlew build
+
   - 
 
 ## Start microservice
