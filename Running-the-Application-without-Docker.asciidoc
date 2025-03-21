@@ -28,17 +28,15 @@ Okay, now you'll need to run each application (frontend, backend, microservice, 
 
 2. Install packages
 - In the root folder of the frontend (../frontend/), run
++
 [source,bash]
-```
 bun install
-```
 
 3. Run the application
 - If you want to run the application in dev mode, do
++
 [source, bash]
-```
 bun dev
-```
 - If you want to preview the application in production mode, do
 [source, bash]
 ```
@@ -54,23 +52,21 @@ bun run preview
 
 2. Install libraries
 - In the root folder of the frontend (../backend/), run
++
 [source,bash]
-```
 ./gradlew wrapper
 ./gradlew clean build
-```
 
 3. Run the application
 - If you want to run the application in dev mode, do
++
 [source, bash]
-```
 ./gradlew run
-```
 - If you want to preview the application in production mode, do
++
 [source, bash]
-```
 ./gradlew build
-```
+  - 
 
 ## Start microservice
 
@@ -79,31 +75,36 @@ bun run preview
 
 2. Install packages
 - In the root folder of the microservice (../microservice/), run
++
 [source,bash]
-```
 uv venv venv
-```
 
 - Afterward, Windows user should run this:
++
 [source, bash]
-```
 .\venv\Scripts\activate
-```
 
 - Mac or Linux should run this instead:
++
 [source, bash]
-```
 source venv/bin/activate
-```
 3. Run the application
 - If you want to run the application in dev mode, do
++
 [source, bash]
-```
 uvicorn main:app --reload
-```
 - If you want to preview the application in production mode, do
++
 [source, bash]
-```
 uvicorn main:app --host 0.0.0.0 --port 8000
-```
 
+## Start nginx
+
+1. Continue
+- There is no environment variables to set up
+
+2. Run the application
+- In the root folder of the ngnix (../ngnix/), run
++
+[source,bash]
+nginx -g "daemon off"
