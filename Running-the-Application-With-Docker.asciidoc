@@ -68,3 +68,7 @@ docker-compose build
 [source,bash]
 docker-compose up
 
+3. Access your website on http://localhost.com[localhost]
+- You don't need the port number, it'll be on `80`
+- You need to access using `http`,
+
