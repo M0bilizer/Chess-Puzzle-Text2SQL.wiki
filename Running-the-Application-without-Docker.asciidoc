@@ -61,14 +61,19 @@ bun run preview
 - If you want to run the application in dev mode, do
 +
 [source, bash]
+```
 ./gradlew run
+```
 
 - If you want to preview the application in production mode, do
 +
 [source, bash]
+```
 ./gradlew build
+```
 
-  - 
+ ** a `jar` file is created at ../backend/build/libs/web-1.jar
+   
 
 ## Start microservice
 
