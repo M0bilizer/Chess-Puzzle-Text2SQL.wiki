@@ -39,7 +39,28 @@ You will have to follow the documentation on this https://docs.docker.com/deskto
 
 # Running the Application
 
-1. Build the Docker Images
+0. Setup the environment variable
+- In the root directory, there is a docker-compose-sample.yml
+- Create a copy and name it `docker-compose.yml`
+- Inside the file, some environment variables are left empty. These are
++
+[cols="1"]
+|===
+|DB_URL
+|DB_USERNAME
+|DEEPSEEK_API_KEY
+|MISTRAL_API_KEY
+|===
+- You will have to fill them in with your own respective api keys and database location.
 
-In the root directory of the project, run
+1. Build the Docker Images
+- In the root directory of the project, run
+[source,bash]
+docker-compose build
+- This will take a while
+
+2. Run the Docker Containers
+- In the root directory of the project, run
+[source,bash]
+docker-compose up
 
