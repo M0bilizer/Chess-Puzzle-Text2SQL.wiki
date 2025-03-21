@@ -26,7 +26,15 @@ The API endpoints uses JSON for data interchange. In total, there are 1 producti
 | POST /api/debug/text2sql
 |===
 
-'''
+## What you need to know
+
+You should know what an API is, and how to create request and send data to API. You should also know what is your application's endpoint is. If you do not want to set up your own application, you can send data to https://chesspuzzletext2sql.com[chesspuzzletext2sql.com] instead.
+
+## Creating Requests
+
+You can use `cURL` to create request and send data to these endpoints. The documentation will contains cURL examples, however I highly recommend you use an API client such as https://www.postman.com/[Postman], https://www.usebruno.com/[Bruno], or https://yaak.app/[Yaak]. (Postman requires sign-in, Bruno and Yaak does not).
+
+They help a lot with convenience.
 
 # Production Endpoints
 
