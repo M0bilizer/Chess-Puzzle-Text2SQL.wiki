@@ -2,6 +2,10 @@
 
 Running the application with Docker is the recommended approach. Docker allows you to run the application without installing numerous system dependencies and cluttering your computer. It also helps avoid the common issue of "It works on my machine, how come it doesn't work on yours?".
 
+## What you need to know
+
+It is not required to know Docker to understand this wiki page. But, you need to know what is an API key, where is your database hosted and your credentials to your database.
+
 ## Prerequisite
 
 The only requirement is that you have Docker in your computer.
