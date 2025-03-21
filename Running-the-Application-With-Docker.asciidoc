@@ -61,7 +61,12 @@ You will have to follow the documentation on this https://docs.docker.com/deskto
 - In the root directory of the project, run
 [source,bash]
 docker-compose build
-- This will take a while
+- This will take a while. It can take up to 350s
+  ** you may need to use this if something goes wrong.
++
+[source, bash]
+docker builder prune
+
 
 2. Run the Docker Containers
 - In the root directory of the project, run
