@@ -2,8 +2,8 @@ Welcome to the Chess-Puzzle-Text2SQL wiki!
 
 On the right of this page, you can find links to the documentation on: 
 
-*What is this project about.  
-*Setting up your own website on your local host using Docker.  
-*Setting up your own website on your local host without using Docker.  
-*Documentation on the Backend api endpoints.  
-*Benchmark data and how to recreate the benchmark data  
+* What is this project about.  
+* Setting up your own website on your local host using Docker.  
+* Setting up your own website on your local host without using Docker.  
+* Documentation on the Backend api endpoints.  
+* Benchmark data and how to recreate the benchmark data  
