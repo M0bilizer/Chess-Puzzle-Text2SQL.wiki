@@ -40,7 +40,7 @@ The architecture going to be important to know the various component and what ro
 
 # Frontend
 
-The frontend is a *Sveltekit* project using *Typescript* as the programming language. It utilises *bun* as the package manager!
+The frontend is a **Sveltekit** project using *Typescript* as the programming language. It utilises `bun` as the package manager!
 
 | Packages                    | Description / Purpose                              |
 | --------------------------- | -------------------------------------------------- |
@@ -59,7 +59,7 @@ The frontend is a *Sveltekit* project using *Typescript* as the programming lang
 
 # Backend
 
-The backend is a *Spring* project that uses *Kotlin*. It utilizes *Gradle* as the build tool!
+The backend is a **Spring** project that uses *Kotlin*. It utilizes `Gradle` as the build tool!
 
 | Gradle Dependency                                        | Description / Purpose             |
 |----------------------------------------------------------|-----------------------------------|
@@ -74,7 +74,7 @@ The backend is a *Spring* project that uses *Kotlin*. It utilizes *Gradle* as th
 
 # Microservice
 
-The microservice is a *FastAPI* project. It utilizes *uv* as package manager.
+The microservice is a **FastAPI** project. It utilizes `uv` as package manager.
 
 | Module               | Description / Purpose                              |
 |----------------------|----------------------------------------------------|
