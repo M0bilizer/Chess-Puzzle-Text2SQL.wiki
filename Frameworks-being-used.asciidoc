@@ -4,6 +4,30 @@ In this page, you're going to find the various frameworks and libraries used in 
 
 # Architecture
 
+The architecture going to be important to know the various component and their roles they play.
+
+```
+                                                           ┌──────────────┐    
+                                                           │              │    
+                                                          /│ Microservice │    
+                                                        // │              │    
+                                                       /   └──────────────┘    
+                                                     //                        
+                                                    /                          
+               ┌────────────┐      ┌───────────────┐       ┌──────────────────┐
+┌───────┐      │            │      │               │       │                  │
+│ Users │──────│  Frontend  │──────│   Backend     │───────│ External LLM API │
+└───────┘      │            │      │               │       │                  │
+               └────────────┘      └───────────────┘       └──────────────────┘
+                                                    \                          
+                                                     \\                        
+                                                       \   ┌──────────┐        
+                                                        \\ │          │        
+                                                          \│ Database │        
+                                                           │          │        
+                                                           └──────────┘        
+```
+
 # Frontend
 
 The frontend
