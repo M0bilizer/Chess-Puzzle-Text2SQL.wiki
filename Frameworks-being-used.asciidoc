@@ -4,7 +4,7 @@ In this page, you're going to find the various frameworks and libraries used in 
 
 # Architecture
 
-The architecture going to be important to know the various component and their roles they play.
+The architecture going to be important to know the various component and what role they play.
 
 ```
                                                            ┌──────────────┐    
@@ -28,9 +28,19 @@ The architecture going to be important to know the various component and their r
                                                            └──────────┘        
 ```
 
+- *Frontend*: The website interface where users can view and play chess puzzles.
+
+- *Backend*: Manages Text2SQL process and executes SQL queries on the database. It also orchestrates the microservice and external LLM API.
+
+- *Microservice*: Supports the Text2SQL functionality by finding similar demonstrations.
+
+- *External LLM API*: Handles the inference tasks.
+
+- *Database*: Stores all chess puzzle data. Many thanks to lichess.org for providing their open database.
+
 # Frontend
 
-The frontend
+The frontend is a *Sveltekit* project using *Typescript* as the programming language. It utilises *bun* as the package manager!
 
 | Packages                    | Description / Purpose                              |
 | --------------------------- | -------------------------------------------------- |
@@ -49,6 +59,8 @@ The frontend
 
 # Backend
 
+The backend is a *Spring* project that uses *Kotlin*. It utilizes *Gradle* as the build tool!
+
 | Gradle Dependency                                        | Description / Purpose             |
 |----------------------------------------------------------|-----------------------------------|
 | io.ktor:ktor-client-core                                 | Http Client                       |
@@ -61,6 +73,8 @@ The frontend
 | com.h2database:h2                                        | In-memory database for test cases |
 
 # Microservice
+
+The microservice is a *FastAPI* project. It utilizes *uv* as package manager.
 
 | Module               | Description / Purpose                              |
 |----------------------|----------------------------------------------------|
