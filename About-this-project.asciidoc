@@ -4,6 +4,7 @@ This project is a website that aims to make finding chess puzzles more convenien
 To do so, we're going to use natural language.  
 
 In this page, you'll be able to find the gist of this project, how it works, and the high level system architecture.
+(The project's `README.md` is basically the same thing)
 
 # Gist of this project
 
