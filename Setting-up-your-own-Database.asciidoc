@@ -66,22 +66,11 @@ CREATE TABLE t_puzzle (
 [source, sql]
 LOAD DATA INFILE '/path/to/your/file.csv'
 INTO TABLE t_puzzle
-FIELDS TERMINATED BY ',' 
+FIELDS TERMINATED BY ','
 ENCLOSED BY '"'
 LINES TERMINATED BY '\n'
 IGNORE 1 ROWS  -- Skip header row
-(PuzzleId, FEN, Moves, Rating, RatingDeviation, Popularity, NbPlays, Themes, GameUrl, OpeningTags)
-SET
-  puzzle_id = PuzzleId,
-  fen = FEN,
-  moves = Moves,
-  rating = Rating,
-  rating_deviation = RatingDeviation,
-  popularity = Popularity,
-  nb_plays = NbPlays,
-  themes = Themes,
-  game_url = GameUrl,
-  opening_tags = OpeningTags;
+***** If you get error like this : "Error Code: 1290. The MySQL server is running with the --secure-file-priv option so it cannot execute this statement", see this https://stackoverflow.com/questions/32737478/how-should-i-resolve-secure-file-priv-in-mysql[link].
 
 # Running a Sample SQL Statement:
 
