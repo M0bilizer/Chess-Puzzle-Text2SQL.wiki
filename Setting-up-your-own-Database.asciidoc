@@ -12,13 +12,13 @@ In this page, you will learn the necessary tools to set up the database, and ste
 # Loading the data into your database
 
 * There are two ways of getting the data: 
-** Downloading https://drive.google.com/file/d/1PiwbSg81wV0WbEwq6UUR0M6jp-c7-G_R/view?usp=sharing[my data] from Google Drive, or
+** Downloading https://drive.google.com/file/d/15o1gp5ma9NFlzcn9uqnJ4a5HhNnVSTp8/view?usp=sharing[my data] from Google Drive, or
 ** Downloading the data from https://database.lichess.org/[Lichess.org]
 
-## Downloading the data from my Google Drive
+## Downloading the data from my Google Drive (Easier way)
 
 * Step 1: Download the `.sql` from Google Drive
-** You can find the link https://drive.google.com/file/d/1PiwbSg81wV0WbEwq6UUR0M6jp-c7-G_R/view?usp=sharing[here]
+** You can find the link https://drive.google.com/file/d/15o1gp5ma9NFlzcn9uqnJ4a5HhNnVSTp8/view?usp=sharing[here]
 
 * Step 2: Import the Data
 ** Using MySQL Workbench, click on server on the top left, then click Data Import. Your screen should now be the Data Import Screen.
@@ -33,7 +33,7 @@ In this page, you will learn the necessary tools to set up the database, and ste
 *** The schema `webapp` should be visible there.
 **** If you click the expand button (arrow facing right), it will showcases 'Tables', 'Views', 'Stored Procedure', and 'Functions'. If you expand 'Tables', you will see a table named `t_puzzle`.
 
-## Downloading the data from Lichess.org
+## Downloading the data from Lichess.org (Harder way)
 
 * Step 1: Download the `.csv` from Lichess.org
 ** You can find the link https://database.lichess.org/[here].
