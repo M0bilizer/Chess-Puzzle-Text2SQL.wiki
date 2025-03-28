@@ -4,11 +4,69 @@ In this page, you will learn the necessary tools to set up the database, and ste
 
 # Requirements
 
-- You should be familiar with the fundamentals of databases and have basic knowledge of setting one up independently
-- You will need a https://dev.mysql.com/downloads/mysql/8.0.html[MySQL Community Server]
-- You will also need a SQL Client (You can also use https://www.mysql.com/products/workbench/[MySQL])
+* You should be familiar with the fundamentals of databases and have basic knowledge of setting one up independently
+* You will need a https://dev.mysql.com/downloads/mysql/8.0.html[MySQL Community Server]
+* You will also need a SQL Client (You can also use https://www.mysql.com/products/workbench/[MySQL])
+** _For this documentation, we will use MySQL Workbench_
 
 # Loading the data into your database
 
-- Step 1: Getting the data  
- There are two ways of getting the data: Downloading https://drive.google.com/file/d/1PiwbSg81wV0WbEwq6UUR0M6jp-c7-G_R/view?usp=sharing[my data] from Google Drive, or downloading the data from https://database.lichess.org/[Lichess.org]
+* There are two ways of getting the data: 
+** Downloading https://drive.google.com/file/d/1PiwbSg81wV0WbEwq6UUR0M6jp-c7-G_R/view?usp=sharing[my data] from Google Drive, or
+** Downloading the data from https://database.lichess.org/[Lichess.org]
+
+## Downloading the data from my Google Drive
+
+* Step 1: Download the `.sql` from Google Drive
+** You can find the link https://drive.google.com/file/d/1PiwbSg81wV0WbEwq6UUR0M6jp-c7-G_R/view?usp=sharing[here]
+
+* Step 2: Import the Data
+** Using MySQL Workbench, click on server on the top left, then click Data Import. Your screen should now be the Data Import Screen.
+** Then, you will need to click on the `Import from Dump Project Folder` radio button
+*** The file path should be the folder where the `.sql` is at.
+** Then, you're going to click on the `Load Folder Contents` button underneath
+** Then, on the top left (under the big 'Data Import'), click on the `Import Progress` tab
+** Finally, on the bottom right of the tab, click on `Start Import`
+
+* Step 3: Verify the data
+** Using MySQL Workbench, click on the refresh button next to `Schemas`
+*** The schema `webapp` should be visible there.
+**** If you click the expand button (arrow facing right), it will showcases 'Tables', 'Views', 'Stored Procedure', and 'Functions'. If you expand 'Tables', you will see a table named `t_puzzle`.
+
+## Downloading the data from Lichess.org
+
+* Step 1: Download the `.csv` from Lichess.org
+** You can find the link https://database.lichess.org/[here].
+
+** Step 2: Import the Data
+
+# Running a Sample SQL Statement:
+
+* Step 1: Set Schema
+** Run 
+[source, sql]
+USE webapp;
+
+* Step 2: Run SQL Statement
+** Run
+[source, sql]
+SELECT * from t_puzzle LIMIT 5;
+
+* Step 3: Verify Data
+
+You should get
+
+[cols="1,1,3,3,1,2,1,1,3,3,3",options="header"]
+|===
+| id | puzzle_id | fen | moves | rating | rating_deviation | popularity | nb_plays | themes | game_url | opening_tags
+
+| 1 | 00008 | r6k/pp2r2p/4Rp1Q/3p4/8/1N1P2R1/PqP2bPP/7K b - | f2g3 e6e7 b2b1 b3c1 b1c1 h6c1 | 1853 | 76 | 94 | 6405 | crushing hangingPiece long middlegame | https://lichess.org/787zsVup/black#48 | 
+
+| 2 | 0000D | 5rk1/1p3ppp/pq3b2/8/8/1P1Q1N2/P4PPP/3R2K1 w - | d3d6 f8d8 d6d8 f6d8 | 1461 | 74 | 96 | 27695 | advantage endgame short | https://lichess.org/F8M8OS71#53 | 
+
+| 3 | 0008Q | 8/4R3/1p2P3/p4r2/P6p/1P3Pk1/4K3/8 w - - | e7f7 f5e5 e2f1 e5e6 | 1430 | 75 | 90 | 589 | advantage endgame rookEndgame short | https://lichess.org/MQSyb3KW#127 | 
+
+| 4 | 0009B | r2qr1k1/b1p2ppp/pp4n1/P1P1p3/4P1n1/B2P2Pb/3NBP1P/RN1QR1K1 b - - | b6c5 e2g4 h3g4 d1g4 | 1112 | 74 | 87 | 569 | advantage middlegame short | https://lichess.org/4MWQCxQ6/black#32 | Kings_Pawn_Game Kings_Pawn_Game_Leonardis_Variation
+
+| 5 | 000Vc | 8/8/4k1p1/2KpP2p/5PP1/8/8/8 w - - | g4h5 g6h5 f4f5 e6e5 f5f6 e5f6 | 1556 | 81 | 73 | 94 | crushing endgame long pawnEndgame | https://lichess.org/l6AejDMO#105 | 
+|===
