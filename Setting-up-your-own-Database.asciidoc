@@ -84,7 +84,7 @@ SET
   opening_tags = @opening_tags
 ;
 
-**** This will take a while, minimum 60s. Your DB may timeout so you will have to change the setting yourself.
+**** This will take a while, minimum 60s. Your DB may timeout so you will have to change the setting yourself. You can refer to this https://stackoverflow.com/questions/10563619/error-code-2013-lost-connection-to-mysql-server-during-query[link] if you're having problems.
 
 **** If you get error like this : "Error Code: 1290. The MySQL server is running with the --secure-file-priv option so it cannot execute this statement", see this https://stackoverflow.com/questions/32737478/how-should-i-resolve-secure-file-priv-in-mysql[link].
 
