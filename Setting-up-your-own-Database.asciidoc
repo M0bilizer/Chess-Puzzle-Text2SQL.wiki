@@ -1,0 +1,11 @@
+# Introduction
+
+In this page, you will learn the necessary tools to set up the database, and steps to load the Chess Puzzle data into your own database
+
+# Requirements
+
+- You should be familiar with the fundamentals of databases and have basic knowledge of setting one up independently
+- You will need a MySQL Community Server[https://dev.mysql.com/downloads/mysql/8.0.html]
+- You will also need a SQL Client (You can also use MySQL[https://www.mysql.com/products/workbench/])
+
+# 
