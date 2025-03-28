@@ -5,7 +5,10 @@ In this page, you will learn the necessary tools to set up the database, and ste
 # Requirements
 
 - You should be familiar with the fundamentals of databases and have basic knowledge of setting one up independently
-- You will need a MySQL Community Server[https://dev.mysql.com/downloads/mysql/8.0.html]
-- You will also need a SQL Client (You can also use MySQL[https://www.mysql.com/products/workbench/])
+- You will need a https://dev.mysql.com/downloads/mysql/8.0.html[MySQL Community Server]
+- You will also need a SQL Client (You can also use https://www.mysql.com/products/workbench/[MySQL])
 
-# 
+# Loading the data into your database
+
+- Step 1: Getting the data  
+ There are two ways of getting the data: Downloading https://drive.google.com/file/d/1PiwbSg81wV0WbEwq6UUR0M6jp-c7-G_R/view?usp=sharing[my data] from Google Drive, or downloading the data from https://database.lichess.org/[Lichess.org]
