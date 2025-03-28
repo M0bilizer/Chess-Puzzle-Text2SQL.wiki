@@ -48,17 +48,17 @@ In this page, you will learn the necessary tools to set up the database, and ste
 [source, sql]
 use webapp;
 CREATE TABLE t_puzzle (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  puzzle_id VARCHAR(5),
-  fen VARCHAR(255),
-  moves VARCHAR(255),
-  rating INT,
-  rating_deviation INT,
-  popularity INT,
-  nb_plays INT,
-  themes VARCHAR(255),
-  game_url VARCHAR(255),
-  opening_tags VARCHAR(255)
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    puzzle_id VARCHAR(5) NOT NULL,
+    fen VARCHAR(255) NOT NULL,
+    moves VARCHAR(255) NOT NULL,
+    rating INT,
+    rating_deviation INT,
+    popularity INT,
+    nb_plays INT,
+    themes VARCHAR(255),
+    game_url VARCHAR(255),
+    opening_tags VARCHAR(255),
 );
 
 *** Step 4: Import the data from the `.csv`
@@ -66,10 +66,23 @@ CREATE TABLE t_puzzle (
 [source, sql]
 LOAD DATA INFILE '/path/to/your/file.csv'
 INTO TABLE t_puzzle
-FIELDS TERMINATED BY ','
+FIELDS TERMINATED BY ',' 
 ENCLOSED BY '"'
 LINES TERMINATED BY '\n'
-IGNORE 1 ROWS  -- Skip header row
+IGNORE 1 ROWS
+(@puzzle_id, @fen, @moves, @rating, @rating_deviation, @popularity, @nb_plays, @themes, @game_url, @opening_tags)
+SET
+  puzzle_id = @puzzle_id,
+  fen = @fen,
+  moves = @moves,
+  rating = @rating,
+  rating_deviation = @rating_deviation,
+  popularity = @popularity,
+  nb_plays = @nb_plays,
+  themes = @themes,
+  game_url = @game_url,
+  opening_tags = @opening_tags
+;
 
 **** If you get error like this : "Error Code: 1290. The MySQL server is running with the --secure-file-priv option so it cannot execute this statement", see this https://stackoverflow.com/questions/32737478/how-should-i-resolve-secure-file-priv-in-mysql[link].
 
