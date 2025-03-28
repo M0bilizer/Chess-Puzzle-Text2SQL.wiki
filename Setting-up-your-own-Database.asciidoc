@@ -37,8 +37,51 @@ In this page, you will learn the necessary tools to set up the database, and ste
 
 * Step 1: Download the `.csv` from Lichess.org
 ** You can find the link https://database.lichess.org/[here].
+** This file is compressed as a `.zst` file, so you'll have to uncompress it.
 
-** Step 2: Import the Data
+** Step 2: Create a Database Schema in MySQL
+*** On the left of MySQL Workbench, right click the schema `sys` and click on `Create Schema...`
+*** Name it 'webapp'
+
+** Step 3: Create a Table
+*** Run this SQL Statement
+[source, sql]
+use webapp;
+CREATE TABLE t_puzzle (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  puzzle_id VARCHAR(5),
+  fen VARCHAR(255),
+  moves VARCHAR(255),
+  rating INT,
+  rating_deviation INT,
+  popularity INT,
+  nb_plays INT,
+  themes VARCHAR(255),
+  game_url VARCHAR(255),
+  opening_tags VARCHAR(255)
+);
+
+*** Step 4: Import the data from the `.csv`
+**** Replace '/path/to/your/file.csv' with the file path of the downloaded `csv` file
+[source, sql]
+LOAD DATA INFILE '/path/to/your/file.csv'
+INTO TABLE t_puzzle
+FIELDS TERMINATED BY ',' 
+ENCLOSED BY '"'
+LINES TERMINATED BY '\n'
+IGNORE 1 ROWS  -- Skip header row
+(PuzzleId, FEN, Moves, Rating, RatingDeviation, Popularity, NbPlays, Themes, GameUrl, OpeningTags)
+SET
+  puzzle_id = PuzzleId,
+  fen = FEN,
+  moves = Moves,
+  rating = Rating,
+  rating_deviation = RatingDeviation,
+  popularity = Popularity,
+  nb_plays = NbPlays,
+  themes = Themes,
+  game_url = GameUrl,
+  opening_tags = OpeningTags;
 
 # Running a Sample SQL Statement:
 
