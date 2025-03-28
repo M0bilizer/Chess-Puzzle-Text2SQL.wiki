@@ -12,5 +12,6 @@ On the right of this page, you can find links to the documentation on:
 * What is this project about.  
 * Setting up your own website on your local host using Docker.  
 * Setting up your own website on your local host without using Docker.  
+* Setting up your own database.
 * Documentation on the Backend api endpoints.  
 * Benchmark data and how to recreate the benchmark data  
