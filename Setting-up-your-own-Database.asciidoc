@@ -70,7 +70,8 @@ FIELDS TERMINATED BY ','
 ENCLOSED BY '"'
 LINES TERMINATED BY '\n'
 IGNORE 1 ROWS  -- Skip header row
-***** If you get error like this : "Error Code: 1290. The MySQL server is running with the --secure-file-priv option so it cannot execute this statement", see this https://stackoverflow.com/questions/32737478/how-should-i-resolve-secure-file-priv-in-mysql[link].
+
+**** If you get error like this : "Error Code: 1290. The MySQL server is running with the --secure-file-priv option so it cannot execute this statement", see this https://stackoverflow.com/questions/32737478/how-should-i-resolve-secure-file-priv-in-mysql[link].
 
 # Running a Sample SQL Statement:
 
