@@ -37,6 +37,24 @@ This has to be done manually! You can find my scoring at `Chess-Puzzle-Text2SQL/
 You will need your own website running, or you can use my website hosted at https://chesspuzzletext2sql.com[https://chesspuzzletext2sql.com]. If you are using your own website, you will need to set the timeout for Deepseek to be quite long. I recommend 20s, so in your `.env` or the docker-compose file, set
 the `DEEPSEEK_TIMEOUT` to `20000`
 
-## Step 1:
+## Step 1: Get data
 
-Send an api call to 
+Send an api call to your instance or to https://chesspuzzletext2sql.com[https://chesspuzzletext2sql.com].
+Here's a sample cURL
+[bash]
+```
+curl -X GET https://api.example.com/api/benchmark
+```
+
+## Step 2: Manually get data
+The response from the server will be in json format, you should copy the value and save into a `.json` file.
+Then, you're going to read each result one-by-one and mark the status as "0", "1", or "2".
+
+There will be given 3 models:
+
+* `full` - This uses `Finding Similar Demonstrations` and `Schema Masking`
+* `partial` - This uses `Finding Similar Demonstrations`
+* `baseline` - This naively prompts the LLM
+
+## Step 3: Get result
+You'll need to start summing up the result of each model. I have provided a script at `Chess-Puzzle-Text2SQL\scripts\benchmarkResultCounter.html`. This uses javascript to sum up the result and html+css to present the result. It should be pretty intuitive to use.
