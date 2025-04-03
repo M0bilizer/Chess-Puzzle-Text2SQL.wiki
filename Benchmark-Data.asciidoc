@@ -30,4 +30,8 @@ If the implementation produces a valid SQL statement and the correct SQL stateme
 
 This has to be done manually! You can find my scoring at `Chess-Puzzle-Text2SQL/misc/latest-benchmark.json`
 
-# Steps to recreate the result
+# Steps to recreate the result:
+
+## Prerequiste
+
+You will need your own website running
