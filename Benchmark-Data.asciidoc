@@ -34,4 +34,9 @@ This has to be done manually! You can find my scoring at `Chess-Puzzle-Text2SQL/
 
 ## Prerequiste
 
-You will need your own website running
+You will need your own website running, or you can use my website hosted at https://chesspuzzletext2sql.com[https://chesspuzzletext2sql.com]. If you are using your own website, you will need to set the timeout for Deepseek to be quite long. I recommend 20s, so in your `.env` or the docker-compose file, set
+the `DEEPSEEK_TIMEOUT` to `20000`
+
+## Step 1:
+
+Send an api call to 
