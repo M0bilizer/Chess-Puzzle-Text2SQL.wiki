@@ -225,14 +225,6 @@ curl -X POST https://api.example.com/api/queryPuzzle \
 [source, bash]
 curl -X POST https://api.example.com/api/benchmark \
      -H "Content-Type: application/json" \
-     -d '{
-           "benchmarkType": "puzzle",
-           "criteria": {
-             "themes": ["endgame", "tactic"],
-             "openings": ["Italian_Game", "Sicilian_Defense"]
-           }
-         }'
-
 '''
 
 '''
