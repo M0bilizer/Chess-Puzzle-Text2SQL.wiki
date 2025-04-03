@@ -1,0 +1,33 @@
+# Introduction
+
+In this page, the result of the accuracy of the Text2SQL is shown. Additionally, this page will show you the steps to recreate the result
+
+# Result
+
+Naively prompting LLM to do Text2SQL doesn't produce good result (about 50%), so we have to be a bit innovative with prompting the LLM.  
+The Text2SQL component uses two function to improve it's accuracy: `Finding Similar Demonstrations` which is a semantic search. `Schema Masking` to help the semantic search.
+
+You can see the effectiveness of `Finding Similar Demonstrations` and `Schema Masking`
+
+[cols="1,1"]
+|===
+| With `Finding Similar Demonstrations` and `Schema Masking`
+| 242 (89.6%)
+
+| With `Finding Similar Demonstrations` only
+| 223 (82.5%)
+
+| Naively
+| 144 (53%)
+|===
+
+What you need to know is that there exists 135 benchmark records, and the Text2SQL is tested against those 135 records. You can find them at
+`Chess-Puzzle-Text2SQL/backend/src/main/resources/data/benchmark.json`
+
+If the implementation produces an invalid SQL statement, it is scored 0 marks for that record.
+If the implementation produces a valid SQL statement but not the correct SQL statement (i.e returns the wrong expected result), it is scored 1 mark for that record.
+If the implementation produces a valid SQL statement and the correct SQL statement (i.e returns result that can be interpreted as what the users expect), it is scored 2 mark for that record.
+
+This has to be done manually! You can find my scoring at `Chess-Puzzle-Text2SQL/misc/latest-benchmark.json`
+
+# Steps to recreate the result
