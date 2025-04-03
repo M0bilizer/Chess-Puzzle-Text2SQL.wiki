@@ -223,11 +223,7 @@ curl -X POST https://api.example.com/api/queryPuzzle \
 ** 400 Bad Request: If the JSON request body is ill-formatted or missing required fields, you will receive a 400 Bad Request response with extra field indicating corresponding fields that contains error.
 * Example cURL Request
 [source, bash]
-curl -X POST https://api.example.com/api/benchmark \
-     -H "Content-Type: application/json" \
-'''
-
-'''
+curl -X GET https://api.example.com/api/benchmark
 
 # Debugging Endpoints
 
